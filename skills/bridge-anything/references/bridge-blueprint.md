@@ -26,7 +26,8 @@ Business logic lives in `service/`. `source/` is the one place that knows table 
 
 - One schema per data area, named in the domain's language (`Appointment`, `Invoice`), never after the legacy table (`TBL_TERM2`).
 - IDs are the system's own stable keys, as strings.
-- Dates are ISO 8601 with a time zone. Money is an integer in minor units plus a currency code.
+- Calendar dates (for example, birth dates or invoice dates) are `YYYY-MM-DD` strings ([`date`](https://spec.openapis.org/registry/format/date)); do not invent a midnight timestamp or convert them between time zones. Instants are RFC 3339 timestamps with an explicit UTC offset or `Z` ([`date-time`](https://spec.openapis.org/registry/format/date-time)). If the source has a local date and time without a known time zone, record that uncertainty in `UNKNOWNS.md` rather than inventing an instant.
+- Money is an integer in minor units plus a currency code.
 - Code tables are decoded to readable values; the raw code stays in a `raw` field for debugging.
 - Every list is paginated with an opaque cursor and returns `nextCursor`.
 - Changes since a point: expose `changedSince` only where `BRIDGE.md` records a reliable change marker (timestamp, row version, sequence). Otherwise say in the tool description that the client has to poll.
